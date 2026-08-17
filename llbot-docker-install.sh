@@ -41,7 +41,7 @@ echo ""
 read -p "是否使用 Docker 镜像源 (y/n): " use_docker_mirror
 docker_mirror=""
 LLBOT_TAG="7.12.14"
-PMHQ_TAG="latest"
+PMHQ_TAG="7.2.0"
 
 if [[ "$use_docker_mirror" =~ ^[yY]$ ]]; then
     docker_mirror="docker.1ms.run/"
@@ -69,7 +69,7 @@ cat << EOF > docker-compose.yml
 version: "3.8"
 services:
   pmhq:
-    image: ${docker_mirror}linyuchen/pmhq:latest
+    image: ${docker_mirror}linyuchen/pmhq:7.2.0
     privileged: true
     environment:
       - ENABLE_HEADLESS=false
