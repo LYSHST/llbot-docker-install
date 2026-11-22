@@ -16,6 +16,17 @@ WEBUI_PORT="3080"
 WEBUI_TOKEN=""
 
 echo ""
+echo "Auth Token 配置："
+while [ -z "$AUTH_TOKEN" ]; do
+    read -p "Auth Token（必填）: " AUTH_TOKEN
+    AUTH_TOKEN="${AUTH_TOKEN#"${AUTH_TOKEN%%[![:space:]]*}"}"
+    AUTH_TOKEN="${AUTH_TOKEN%"${AUTH_TOKEN##*[![:space:]]}"}"
+    if [ -z "$AUTH_TOKEN" ]; then
+        echo "错误：Auth Token 不能为空！"
+    fi
+done
+
+echo ""
 echo "WebUI 配置："
 while [ -z "$WEBUI_TOKEN" ]; do
     read -p "WebUI 密码（必填，仅支持英文和数字）: " WEBUI_TOKEN
@@ -69,7 +80,7 @@ cat << EOF > docker-compose.yml
 version: "3.8"
 services:
   pmhq:
-    image: ${docker_mirror}linyuchen/pmhq:7.2.0
+    image: ${docker_mirror}linyuchen/pmhq:8.1.1
     privileged: true
     environment:
       - ENABLE_HEADLESS=false
@@ -87,7 +98,7 @@ services:
       start_period: 40s
 
   llbot:
-    image: ${docker_mirror}linyuchen/llbot:7.12.14
+    image: ${docker_mirror}linyuchen/llbot:8.2.0
 ${PORTS_CONFIG}
     extra_hosts:
       - "host.docker.internal:host-gateway"
