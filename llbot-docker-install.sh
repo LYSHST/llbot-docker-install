@@ -98,7 +98,7 @@ services:
       start_period: 40s
 
   llbot:
-    image: ${docker_mirror}linyuchen/llbot:8.2.0
+    image: ${docker_mirror}linyuchen/llbot:9.0.3
 ${PORTS_CONFIG}
     extra_hosts:
       - "host.docker.internal:host-gateway"
